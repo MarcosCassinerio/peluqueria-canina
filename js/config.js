@@ -1,6 +1,6 @@
 // Datos del local. Todo lo que está acá es de ejemplo y se cambia en un solo lugar.
 export const LOCAL = {
-  nombre: 'Colita Feliz',
+  nombre: 'Hunter',
   bajada: 'Peluquería canina y felina',
   direccion: 'Dirección del local, Ciudad',
   telefono: '11 0000-0000',

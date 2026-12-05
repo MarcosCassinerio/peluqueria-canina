@@ -67,7 +67,8 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const emoji = m => (m.especie === 'gato' ? '🐱' : '🐶');
 const avatarPet = m => `<span class="pet-av pet-av--${m.especie}" aria-hidden="true">${emoji(m)}</span>`;
 const fichaPet = m => `${esc(m.raza)} · ${TAMANOS[m.tamano].label} · ${kg(m.peso)} kg`;
-const logo = () => `<span class="logo">${ico.paw}</span>`;
+// El logo ya incluye el nombre del local.
+const logo = () => `<img class="brand-logo" src="assets/logo.svg" alt="${LOCAL.nombre}" width="97" height="50">`;
 const pill = s => `<span class="pill pill--${s.tipo}">${s.tipo === 'bano' ? '🛁 Baño' : '✂️ Corte'} · ${hhmm(s.start)}–${hhmm(s.end)} · ${QUIEN[s.quien]}</span>`;
 const home = () => (st.db.sesion?.rol === 'admin' ? 'local' : 'inicio');
 
@@ -106,7 +107,7 @@ function shell(contenido, activo) {
   return `
   <div class="shell">
     <nav class="nav" aria-label="Secciones">
-      <a class="brand nav-brand" href="#/">${logo()}<span>${LOCAL.nombre}</span></a>
+      <a class="brand nav-brand" href="#/">${logo()}</a>
       ${items.map(([r, label, icono, badge, cta]) => `
         <a href="#/${r}" class="nav-it ${activo === r ? 'is-on' : ''} ${cta ? 'nav-it--cta' : ''}" ${activo === r ? 'aria-current="page"' : ''}>
           <span class="nav-ico">${icono}${badge ? `<b class="badge">${badge}</b>` : ''}</span><span class="nav-lb">${label}</span>
@@ -114,7 +115,7 @@ function shell(contenido, activo) {
     </nav>
     <div class="main">
       <header class="top">
-        <a class="brand top-brand" href="#/">${logo()}<span>${LOCAL.nombre}</span></a>
+        <a class="brand top-brand" href="#/">${logo()}</a>
         <span class="top-rol">${admin ? 'Vista del local' : 'Demo'}</span>
         <button class="avatar" data-act="menu" aria-label="Abrir menú">${admin ? '✂️' : esc(u.nombre[0])}</button>
       </header>
@@ -131,7 +132,7 @@ function vLanding() {
   return `
   <div class="land">
     <header class="land-top">
-      <a class="brand" href="#/">${logo()}<span>${LOCAL.nombre}</span></a>
+      <a class="brand" href="#/">${logo()}</a>
       <a class="btn btn--soft btn--sm" href="${cta}">${s ? 'Mi cuenta' : 'Ingresar'}</a>
     </header>
 
@@ -188,7 +189,7 @@ function vLanding() {
 function vIngresar() {
   return `
   <div class="login">
-    <a class="brand" href="#/">${logo()}<span>${LOCAL.nombre}</span></a>
+    <a class="brand" href="#/">${logo()}</a>
     <div class="card login-card">
       <div class="login-emoji">🐶</div>
       <h1>Ingresá para sacar turno</h1>
