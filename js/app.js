@@ -152,11 +152,12 @@ function vLanding() {
       <h2>Qué hacemos</h2>
       <div class="serv-grid">
         ${Object.entries(SERVICIOS).map(([k, v]) => `
-          <article class="serv serv--${k}">
+          <button class="serv serv--${k}" data-act="reservar-servicio" data-s="${k}">
             <span class="serv-ico">${v.icon}</span>
             <h3>${v.label}</h3>
             <p>${v.desc}</p>
-          </article>`).join('')}
+            <em>Reservar ${ico.der}</em>
+          </button>`).join('')}
       </div>
     </section>
 
@@ -172,7 +173,7 @@ function vLanding() {
     <section class="sec">
       <div class="info">
         <div><h3>Horarios</h3>${LOCAL.horarioTexto.map(t => `<p>${t}</p>`).join('')}</div>
-        <div><h3>Dónde estamos</h3><p>${LOCAL.direccion}</p><p>Tel. ${LOCAL.telefono}</p></div>
+        <div><h3>Dónde estamos</h3><p>${LOCAL.direccion}</p><p><a class="tel" href="tel:${LOCAL.telefono.replace(/[^\d+]/g, '')}">Tel. ${LOCAL.telefono}</a></p></div>
         <a class="btn btn--primary" href="${cta}">Sacar turno</a>
       </div>
     </section>
@@ -227,12 +228,14 @@ function cardTurno(t) {
 function cardMascota(m) {
   return `
   <article class="pet">
+    <button class="pet-main" data-act="ver-mascota" data-id="${m.id}" aria-label="Ver la ficha de ${esc(m.nombre)}">
     ${avatarPet(m)}
     <div class="pet-body">
       <h3>${esc(m.nombre)}</h3>
       <p>${fichaPet(m)}</p>
       ${m.revisado ? '<span class="chip chip--teal">✓ Ficha revisada</span>' : '<span class="chip chip--sun">⏳ En revisión del local</span>'}
     </div>
+    </button>
     <button class="btn btn--soft btn--sm" data-act="turno-para" data-id="${m.id}">Turno</button>
   </article>`;
 }
@@ -647,6 +650,21 @@ function vSheet() {
       <button class="btn btn--danger btn--block" data-act="pedir-cancelar" data-id="${t.id}">Cancelar turno</button>`;
   }
 
+  if (s.tipo === 'mascota') {
+    const m = st.mascota(s.id), d = st.duraciones(m);
+    const n = st.db.turnos.filter(t => t.petId === m.id && t.estado !== 'cancelado' && !st.esFuturo(t)).length;
+    c = `
+      <div class="sh-pet">${avatarPet(m)}<div><h2>${esc(m.nombre)}</h2><p>${fichaPet(m)}</p></div></div>
+      ${m.notas ? `<p class="nota">“${esc(m.notas)}”</p>` : ''}
+      <div class="datos">
+        <div><i>Baño</i><b>${m.revisado ? '' : '≈ '}${durTxt(d.bano)}</b></div>
+        <div><i>Corte</i><b>${m.revisado ? '' : '≈ '}${durTxt(d.corte)}</b></div>
+        <div><i>Visitas</i><b>${n}</b></div>
+      </div>
+      ${m.revisado ? '' : '<p class="aviso">El local todavía no revisó esta ficha: los tiempos son estimados por tamaño.</p>'}
+      <button class="btn btn--primary btn--block" data-act="turno-para" data-id="${m.id}">Sacar turno para ${esc(m.nombre)}</button>`;
+  }
+
   if (s.tipo === 'cancelar') {
     const t = st.db.turnos.find(x => x.id === s.id), m = st.mascota(t.petId);
     c = `
@@ -733,7 +751,7 @@ const acciones = {
     setTimeout(() => {
       st.db.sesion = { rol: 'cliente', userId: 'u-lucia' };
       st.guardar();
-      ir('inicio');
+      ir(ui.turno.servicio ? 'turno' : 'inicio');
       toast('¡Bienvenida, Lucía!');
     }, 650);
   },
@@ -770,7 +788,16 @@ const acciones = {
   'turno-para'(el) {
     ui.turno = { petId: el.dataset.id, servicio: null, fecha: null, inicio: null };
     ui.exito = null;
+    ui.sheet = null;
     ir('turno');
+  },
+  'ver-mascota'(el) { ui.sheet = { tipo: 'mascota', id: el.dataset.id }; render(); },
+  'reservar-servicio'(el) {
+    const s = st.db.sesion;
+    if (s?.rol === 'admin') return ir('local');
+    ui.turno = { petId: null, servicio: el.dataset.s, fecha: null, inicio: null };
+    ui.exito = null;
+    ir(s ? 'turno' : 'ingresar');
   },
   't-pet'(el) { Object.assign(ui.turno, { petId: el.dataset.id, inicio: null }); ui.foco = 'paso-2'; render(); },
   't-serv'(el) { Object.assign(ui.turno, { servicio: el.dataset.s, fecha: null, inicio: null }); ui.foco = 'paso-4'; render(); },

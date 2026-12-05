@@ -143,10 +143,15 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 .serv-grid { display: grid; gap: 12px; }
 .serv { background: var(--surface); border-radius: var(--r); padding: 20px; box-shadow: var(--sh); display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
-.serv-ico { grid-row: span 2; width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; font-size: 1.7rem; background: var(--teal-s); }
+.serv-ico { grid-row: span 3; width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; font-size: 1.7rem; background: var(--teal-s); }
 .serv--bano_corte .serv-ico { background: var(--sun-s); }
 .serv--corte .serv-ico { background: var(--coral-s); }
+.serv { width: 100%; text-align: left; border: 2px solid transparent; transition: border-color .15s, transform .12s; }
+.serv:hover { border-color: var(--teal); }
+.serv:active { transform: scale(.985); }
+.serv em { grid-column: 2; display: inline-flex; align-items: center; gap: 2px; margin-top: 6px; font-style: normal; font-weight: 800; font-size: .9rem; color: var(--teal-d); }
 .serv h3 { font-size: 1.15rem; }
+.tel { text-decoration: underline; text-underline-offset: 3px; }
 .serv p { color: var(--muted); font-size: .95rem; }
 
 .pasos-land { display: grid; gap: 14px; }
@@ -229,7 +234,12 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 /* ============ Cliente ============ */
 .pet { display: flex; align-items: center; gap: 14px; background: var(--surface); border-radius: var(--r); padding: 14px; box-shadow: var(--sh); }
+.pet-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; border-radius: 16px; }
 .pet-body { flex: 1; min-width: 0; }
+.datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.datos div { background: var(--bg); border-radius: var(--r-sm); padding: 10px 8px; text-align: center; display: grid; }
+.datos i { font-style: normal; font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.datos b { font: 600 1.1rem var(--font-h); }
 .pet-body h3 { font-size: 1.12rem; }
 .pet-body p { color: var(--muted); font-size: .9rem; margin: 1px 0 6px; }
 
@@ -428,6 +438,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   .serv-grid { grid-template-columns: repeat(3, 1fr); }
   .serv { grid-template-columns: 1fr; row-gap: 10px; align-content: start; }
   .serv-ico { grid-row: auto; }
+  .serv em { grid-column: 1; }
   .pasos-land { grid-template-columns: repeat(3, 1fr); gap: 22px; }
   .pasos-land li { flex-direction: column; }
   .info { grid-template-columns: 1fr 1fr auto; align-items: center; padding: 30px 32px; }
